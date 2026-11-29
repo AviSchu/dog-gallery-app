@@ -19,9 +19,9 @@ function App() {
                     setCurrentUser={setCurrentUser}/>
             <Routes>
                 <Route path="/" element={<Home/>}/>
-                <Route path="/gallery" element={<Gallery/>}/>
-                <Route path="/gallery/:breed" element={<Gallery/>}/>
-                <Route path="/favorites" element={<Favorites/>}/>
+                <Route path="/gallery" element={<Gallery currentUser={currentUser}/>}/>
+                <Route path="/gallery/:breed" element={<Gallery currentUser={currentUser}/>}/>
+                <Route path="/favorites" element={<Favorites currentUser={currentUser} />}/>
                 <Route path="/users" element={<Users/>}/>
                 <Route path="/users/:user_id" element={<UserProfile/>}/>
             </Routes>
