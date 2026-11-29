@@ -7,17 +7,22 @@ function NavBar({ currentUser, setCurrentUser}) {
     const login = async () => {
         try {
             if (!userName.trim()) {
-                alert('plase enter a userName');
+                alert('please enter a username');
                 return;
             }
+
             const user = await loginUser(userName);
-            setCurrentUser(userName);
+
+            console.log("User returned from server:", user);
+
+            setCurrentUser(user);
             setUserName('');
         }
         catch (err) {
+            console.log("Login error:", err);
             alert(err.message);
         }
-    }
+    };
     const logout = () => {
         setCurrentUser(null);
     } 

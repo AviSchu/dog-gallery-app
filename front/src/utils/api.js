@@ -20,4 +20,13 @@ async function apiCall(method, url, body) {
 const loginUser = (username) =>
     apiCall('POST', '/users/login', { username });
 
-export { loginUser };
+const toggleFavorite = (user_id, url) =>
+    apiCall('POST', '/favorites/toggle', { user_id, url });
+
+const getFavorites = (user_id) =>
+    apiCall('GET', `/favorites/${user_id}`);
+
+const getDogs = () =>
+    apiCall('GET', '/dogs');
+
+export { loginUser ,toggleFavorite, getFavorites, getDogs };

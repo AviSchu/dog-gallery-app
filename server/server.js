@@ -4,6 +4,8 @@ const mongoose = require('mongoose');
 
 const favoritesRouter = require('./routes/favorites');
 const usersRouter = require('./routes/users');
+const dogsRouter = require('./routes/dogs');
+
 
 const app = express();
 
@@ -12,6 +14,7 @@ app.use(express.json());
 
 app.use('/favorites', favoritesRouter);
 app.use('/users', usersRouter);
+app.use('/dogs', dogsRouter);
 
 app.get('/', (req, res) => {
     res.send('Server is running!');
