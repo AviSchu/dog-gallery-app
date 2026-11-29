@@ -21,7 +21,7 @@ function App() {
                 <Route path="/" element={<Home/>}/>
                 <Route path="/gallery" element={<Gallery currentUser={currentUser}/>}/>
                 <Route path="/gallery/:breed" element={<Gallery currentUser={currentUser}/>}/>
-                <Route path="/favorites" element={<Favorites currentUser={currentUser} />}/>
+                <Route path="/favorites" element={<Favorites currentUser={currentUser} setCurrentUser={setCurrentUser}/>}/>
                 <Route path="/users" element={<Users/>}/>
                 <Route path="/users/:user_id" element={<UserProfile/>}/>
             </Routes>
