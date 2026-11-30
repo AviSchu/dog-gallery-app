@@ -80,7 +80,7 @@ function Favorites({ currentUser, setCurrentUser }) {
                         onUnlike={removeFavorite}
                     />
 
-                    <button
+                    <button className="button"
                         onClick={() => chooseProfilePicture(favorite.url)}
                         disabled={updating}
                     >
