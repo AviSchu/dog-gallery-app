@@ -16,10 +16,6 @@ app.use('/favorites', favoritesRouter);
 app.use('/users', usersRouter);
 app.use('/dogs', dogsRouter);
 
-app.get('/', (req, res) => {
-    res.send('Server is running!');
-});
-
 
 mongoose.connect('mongodb://127.0.0.1:27017/dogsDB')
     .then(() => {
