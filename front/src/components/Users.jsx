@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import { getUsers } from "../utils/api";
 
-function Users() {
+function Users({ setSelectedUser }) {
     const [users, setUsers] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
@@ -38,7 +38,12 @@ function Users() {
 
             <div className="users-grid">
                 {users.map((user) => (
-                    <Link key={user._id} to={`/users/${user._id}`} className="user-card">
+                    <NavLink
+                        key={user._id}
+                        to={`/users/${user._id}`}
+                        className="user-card"
+                        onClick={() => setSelectedUser(user)}
+                    >
                         {user.profilePicture ? (
                             <img
                                 src={user.profilePicture}
@@ -51,7 +56,7 @@ function Users() {
                             </div>
                         )}
                         <span className="user-name">{user.username}</span>
-                    </Link>
+                    </NavLink>
                 ))}
             </div>
         </div>

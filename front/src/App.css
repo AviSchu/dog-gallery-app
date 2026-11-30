@@ -19,9 +19,7 @@
 body {
     margin: 0;
     min-height: 100vh;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    font-size: 16px;
-    line-height: 1.6;
+    font: 16px/1.6 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     color: var(--text-main);
     background: radial-gradient(circle at top, #1e3152 0%, #0b1120 70%);
 }
@@ -53,6 +51,10 @@ body {
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+.auth-nav:empty {
+    display: none;
 }
 
 /* ================================
@@ -88,7 +90,7 @@ body {
 
 .button:active { transform: scale(0.96); }
 
-:is(.button, input, textarea, select):focus-visible {
+:is(.button, .user-card, input, textarea, select):focus-visible {
     outline: 2px solid var(--primary);
     outline-offset: 2px;
 }
@@ -105,6 +107,7 @@ body {
 }
 
 .login-input::placeholder { color: #64748b; }
+
 .login-input:focus {
     outline: none;
     border-color: var(--primary);
@@ -115,10 +118,11 @@ body {
     color: #fff;
     background: rgba(56, 189, 248, 0.15);
 }
+
 .login-button:hover { background: rgba(56, 189, 248, 0.3); }
 
 /* ================================
-   User Menu
+   Avatars & User Menu
 ================================ */
 .user-menu {
     display: flex;
@@ -126,22 +130,47 @@ body {
     gap: 10px;
 }
 
+.navbar-profile-picture,
+.navbar-profile-placeholder,
+.user-avatar,
+.user-avatar-placeholder {
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.navbar-profile-picture, .user-avatar { object-fit: cover; }
+
+.navbar-profile-placeholder, .user-avatar-placeholder {
+    display: grid;
+    place-items: center;
+    color: var(--text-main);
+    font-weight: 800;
+}
+
 .navbar-profile-picture, .navbar-profile-placeholder {
     width: 36px;
     height: 36px;
-    border-radius: 50%;
-    flex-shrink: 0;
     border: 2px solid rgba(255, 255, 255, 0.4);
 }
 
-.navbar-profile-picture { object-fit: cover; }
-
 .navbar-profile-placeholder {
-    display: grid;
-    place-items: center;
     background: #334155;
-    color: #cbd5e1;
     font-size: 18px;
+}
+
+.user-avatar, .user-avatar-placeholder {
+    width: 110px;
+    height: 110px;
+}
+
+.user-avatar {
+    border: 3px solid rgba(56, 189, 248, 0.6);
+}
+
+.user-avatar-placeholder {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(99, 102, 241, 0.3));
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    font-size: 2.2rem;
 }
 
 /* ================================
@@ -179,7 +208,7 @@ p { color: #cbd5e1; }
 }
 
 /* ================================
-   Gallery & Sidebar Layout
+   Layouts & Grids
 ================================ */
 .gallery-layout {
     display: grid;
@@ -219,28 +248,71 @@ p { color: #cbd5e1; }
     text-transform: capitalize;
 }
 
-.gallery {
+.users-page, .user-profile-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px 48px;
+}
+
+.gallery, .users-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
     gap: 24px;
     padding: 20px 0;
 }
 
-.dog-card {
-    background: rgba(30, 41, 59, 0.7);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    overflow: hidden;
+.gallery {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px 24px;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+}
+
+:is(.gallery-content, .user-profile-page) .gallery {
+    padding: 20px 0;
+}
+
+.users-grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
+/* ================================
+   Cards & User Profile
+================================ */
+.dog-card, .user-card {
     display: flex;
     flex-direction: column;
+    border: 1px solid var(--border);
+    border-radius: 20px;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
     transition: var(--transition);
 }
 
-.dog-card:hover {
+.dog-card {
+    background: rgba(30, 41, 59, 0.7);
+    overflow: hidden;
+}
+
+.user-card {
+    align-items: center;
+    gap: 16px;
+    padding: 28px 20px;
+    text-decoration: none;
+    color: var(--text-main);
+    background: var(--bg-glass);
+}
+
+:is(.dog-card, .user-card):hover {
     transform: translateY(-6px);
-    border-color: rgba(56, 189, 248, 0.35);
+    border-color: rgba(56, 189, 248, 0.45);
     box-shadow: 0 16px 35px rgba(0, 0, 0, 0.4);
+}
+
+.dog-card .dog-card {
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    transform: none;
 }
 
 .dog-image {
@@ -250,11 +322,10 @@ p { color: #cbd5e1; }
     transition: transform 0.35s ease;
 }
 
-.dog-card:hover .dog-image {
-    transform: scale(1.04);
-}
+.dog-card:hover .dog-image { transform: scale(1.04); }
 
-.like-button {
+.like-button,
+.dog-card > button:not(.like-button) {
     margin: 12px;
     padding: 11px;
     border: 1px solid var(--border);
@@ -264,6 +335,15 @@ p { color: #cbd5e1; }
     font: 700 0.92rem inherit;
     cursor: pointer;
     transition: var(--transition);
+}
+
+.dog-card > button:not(.like-button) {
+    margin-top: 0;
+    background: rgba(56, 189, 248, 0.14);
+}
+
+.dog-card > button:not(.like-button):hover {
+    background: rgba(56, 189, 248, 0.28);
 }
 
 .like-button:hover {
@@ -280,86 +360,25 @@ p { color: #cbd5e1; }
 }
 
 .like-button.liked:hover { background: #e63956; }
-.like-button:disabled { opacity: 0.5; cursor: wait; }
-
-/* ================================
-   Users Page
-================================ */
-
-.users-page {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 24px 48px;
-}
-
-.users-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 24px;
-    padding: 12px 0;
-}
-
-.user-card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
-    padding: 28px 20px;
-
-    text-decoration: none;
-    color: var(--text-main);
-
-    background: rgba(15, 23, 42, 0.85);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.22);
-
-    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.user-card:hover {
-    transform: translateY(-6px);
-    border-color: rgba(56, 189, 248, 0.55);
-    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
-}
-
-.user-card:focus-visible {
-    outline: 2px solid var(--primary);
-    outline-offset: 3px;
-}
-
-.user-avatar,
-.user-avatar-placeholder {
-    width: 110px;
-    height: 110px;
-    border-radius: 50%;
-    flex-shrink: 0;
-}
-
-.user-avatar {
-    object-fit: cover;
-    border: 3px solid rgba(56, 189, 248, 0.6);
-}
-
-.user-avatar-placeholder {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(99, 102, 241, 0.3));
-    border: 2px solid rgba(255, 255, 255, 0.2);
-    color: var(--text-main);
-
-    font-size: 2.2rem;
-    font-weight: 800;
-}
+:is(.like-button, .dog-card > button):disabled { opacity: 0.5; cursor: wait; }
 
 .user-name {
     font-size: 1.15rem;
     font-weight: 700;
-    color: var(--text-main);
     text-align: center;
     word-break: break-word;
+}
+
+.profile-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin: 24px auto 12px;
+}
+
+.profile-header .text {
+    margin: 0;
 }
 
 /* ================================
@@ -382,7 +401,6 @@ p { color: #cbd5e1; }
         padding: 0 16px;
     }
 
-    /* סרגל גזעים הופך לשורה נגללת אופקית במובייל */
     .breed-sidebar {
         position: static;
         height: auto;
@@ -398,5 +416,6 @@ p { color: #cbd5e1; }
 @media (max-width: 480px) {
     .button { padding: 8px 12px; font-size: 0.85rem; }
     .login-input { width: 140px; }
-    .gallery { gap: 18px; }
+    .gallery, .users-grid { gap: 18px; }
+    .users-page, .user-profile-page { padding: 0 16px 36px; }
 }

@@ -1,14 +1,16 @@
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { toggleFavorite } from "../utils/api";
 
 function DogCard({ url, currentUser, isFavorite, onUnlike }) {
     const [like, setLike] = useState(isFavorite);
+    const [prevIsFavorite, setPrevIsFavorite] = useState(isFavorite);
     const [loading, setLoading] = useState(false);
 
-    useEffect(() => {
+    if (isFavorite !== prevIsFavorite) {
+        setPrevIsFavorite(isFavorite);
         setLike(isFavorite);
-    }, [isFavorite]);
+    }
 
     const likeClick = async () => {
         if (loading) return;

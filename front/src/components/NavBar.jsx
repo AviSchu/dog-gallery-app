@@ -3,7 +3,7 @@ import { useState } from "react";
 import { NavLink } from "react-router-dom";
 import { loginUser } from "../utils/api";
 
-function NavBar({ currentUser, setCurrentUser }) {
+function NavBar({ currentUser, setCurrentUser, setSelectedUser }) {
     const [userName, setUserName] = useState('');
 
     const login = async () => {
@@ -38,8 +38,12 @@ function NavBar({ currentUser, setCurrentUser }) {
 
                 {currentUser && (
                     <div className="user-menu">
-                        <NavLink to={`/users/${currentUser._id}`} className="button">
-                            My Profile
+                        <NavLink
+                            to={`/users/${currentUser._id}`}
+                            className="button"
+                            onClick={() => setSelectedUser(currentUser)}
+                        >
+                            User Profile
                         </NavLink>
 
                         {currentUser.profilePicture ? (

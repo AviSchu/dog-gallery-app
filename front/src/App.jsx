@@ -15,6 +15,10 @@ function App() {
         const savedUser = localStorage.getItem('currentUser');
         return savedUser ? JSON.parse(savedUser) : null;
     });
+    const [selectedUser, setSelectedUser] = useState(() => {
+        const savedSelectedUser = localStorage.getItem('selectedUser');
+        return savedSelectedUser ? JSON.parse(savedSelectedUser) : null;
+    });
 
     useEffect(() => {
         if (currentUser) {
@@ -27,19 +31,31 @@ function App() {
         }
     }, [currentUser]);
 
+    useEffect(() => {
+        if (selectedUser) {
+            localStorage.setItem(
+                'selectedUser',
+                JSON.stringify(selectedUser)
+            );
+        } else {
+            localStorage.removeItem('selectedUser');
+        }
+    }, [selectedUser]);
+
     return <>
         <BrowserRouter>
             <NavBar
                 currentUser={currentUser}
                 setCurrentUser={setCurrentUser}
+                setSelectedUser={setSelectedUser}
             />
             <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/gallery" element={<Gallery currentUser={currentUser} />} />
                 <Route path="/gallery/:breed" element={<Gallery currentUser={currentUser} />} />
                 <Route path="/favorites" element={<Favorites currentUser={currentUser} setCurrentUser={setCurrentUser}/>}/>
-                <Route path="/users" element={<Users />} />
-                <Route path="/users/:user_id" element={<UserProfile />} />
+                <Route path="/users" element={<Users setSelectedUser={setSelectedUser} />} />
+                <Route path="/users/:user_id" element={<UserProfile currentUser={currentUser} selectedUser={selectedUser} />} />
             </Routes>
         </BrowserRouter>
     </>
