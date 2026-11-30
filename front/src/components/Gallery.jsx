@@ -1,7 +1,6 @@
 
 import { useState, useEffect } from "react";
 import DogCard from "./DogCard";
-
 import {
     getDogs,
     getFavorites,

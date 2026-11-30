@@ -40,4 +40,7 @@ const updateProfilePicture = (user_id, profilePicture) =>
         profilePicture
     });
 
-export { loginUser ,toggleFavorite, getFavorites, getDogs, getBreeds, getDogsByBreed, updateProfilePicture };
+const getUsers = () =>
+    apiCall('GET', '/users');
+
+export { loginUser, toggleFavorite, getFavorites, getDogs, getBreeds, getDogsByBreed, updateProfilePicture, getUsers };
