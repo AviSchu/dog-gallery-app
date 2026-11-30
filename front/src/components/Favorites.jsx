@@ -1,11 +1,12 @@
 
 import { useState, useEffect } from "react";
-import { getFavorites } from "../utils/api";
+import { getFavorites, updateProfilePicture } from "../utils/api";
 import DogCard from "./DogCard";
 
-function Favorites({ currentUser }) {
+function Favorites({ currentUser, setCurrentUser }) {
     const [favorites, setFavorites] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [updating, setUpdating] = useState(false);
 
     useEffect(() => {
         const fetchFavorites = async () => {
@@ -29,6 +30,33 @@ function Favorites({ currentUser }) {
         fetchFavorites();
     }, [currentUser]);
 
+    const removeFavorite = (url) => {
+        setFavorites(prevFavorites =>
+            prevFavorites.filter(favorite => favorite.url !== url)
+        );
+    };
+
+    const chooseProfilePicture = async (url) => {
+        if (updating) return;
+
+        try {
+            setUpdating(true);
+
+            const updatedUser = await updateProfilePicture(
+                currentUser._id,
+                url
+            );
+
+            setCurrentUser(updatedUser);
+
+            alert("Profile picture updated successfully!");
+        } catch (error) {
+            alert(error.message);
+        } finally {
+            setUpdating(false);
+        }
+    };
+
     if (!currentUser) {
         return <p className="page-message">Please login to see your favorites.</p>;
     }
@@ -44,12 +72,23 @@ function Favorites({ currentUser }) {
     return (
         <div className="gallery">
             {favorites.map(favorite => (
-                <DogCard
-                    key={favorite._id}
-                    url={favorite.url}
-                    currentUser={currentUser}
-                    isFavorite={true}
-                />
+                <div className="dog-card" key={favorite._id}>
+                    <DogCard
+                        url={favorite.url}
+                        currentUser={currentUser}
+                        isFavorite={true}
+                        onUnlike={removeFavorite}
+                    />
+
+                    <button
+                        onClick={() => chooseProfilePicture(favorite.url)}
+                        disabled={updating}
+                    >
+                        {updating
+                            ? "Updating..."
+                            : "Choose as profile picture"}
+                    </button>
+                </div>
             ))}
         </div>
     );

@@ -1,23 +1,33 @@
 
 import { useState, useEffect } from "react";
 import { toggleFavorite } from "../utils/api";
-function DogCard({ url, currentUser, isFavorite }) {
+
+function DogCard({ url, currentUser, isFavorite, onUnlike }) {
     const [like, setLike] = useState(isFavorite);
     const [loading, setLoading] = useState(false);
+
     useEffect(() => {
         setLike(isFavorite);
     }, [isFavorite]);
+
     const likeClick = async () => {
         if (loading) return;
+
         if (!currentUser) {
             alert("כדי להוסיף תמונות למועדפים, יש להתחבר לאתר");
             return;
         }
+
         try {
             setLoading(true);
+
             const result = await toggleFavorite(currentUser._id, url);
 
             setLike(result.action === "added");
+
+            if (result.action === "removed" && onUnlike) {
+                onUnlike(url);
+            }
 
         } catch (err) {
             alert(err.message);
@@ -26,7 +36,7 @@ function DogCard({ url, currentUser, isFavorite }) {
         }
     };
 
-    return <>
+    return (
         <div className="dog-card">
             <img src={url} alt="Dog" className="dog-image" />
 
@@ -43,7 +53,7 @@ function DogCard({ url, currentUser, isFavorite }) {
                 }
             </button>
         </div>
-    </>
+    );
 }
 
 export default DogCard;

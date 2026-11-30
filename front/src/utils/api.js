@@ -28,5 +28,16 @@ const getFavorites = (user_id) =>
 
 const getDogs = () =>
     apiCall('GET', '/dogs');
+const getBreeds = () =>
+    apiCall('GET', '/dogs/breeds');
 
-export { loginUser ,toggleFavorite, getFavorites, getDogs };
+const getDogsByBreed = (breed) =>
+    apiCall('GET', `/dogs/${breed}`);
+
+const updateProfilePicture = (user_id, profilePicture) =>
+    apiCall('PUT', '/users/profile-picture', {
+        user_id,
+        profilePicture
+    });
+
+export { loginUser ,toggleFavorite, getFavorites, getDogs, getBreeds, getDogsByBreed, updateProfilePicture };
