@@ -17,8 +17,14 @@ async function apiCall(method, url, body) {
     throw new Error(resultObject.error || 'Something went wrong');
 }
 
-const loginUser = (username) =>
-    apiCall('POST', '/users/login', { username });
+const loginUser = (username, password) =>
+    apiCall('POST', '/auth/login', { username, password });
+
+const signupUser = (username, password) =>
+    apiCall('POST', '/auth/signup', { username, password });
+
+const changePassword = (username, old_password, new_password) =>
+    apiCall('PATCH', '/auth/password', { username, old_password, new_password });
 
 const toggleFavorite = (user_id, url) =>
     apiCall('POST', '/favorites/toggle', { user_id, url });
@@ -43,4 +49,4 @@ const updateProfilePicture = (user_id, profilePicture) =>
 const getUsers = () =>
     apiCall('GET', '/users');
 
-export { loginUser, toggleFavorite, getFavorites, getDogs, getBreeds, getDogsByBreed, updateProfilePicture, getUsers };
+export { loginUser, signupUser, changePassword, toggleFavorite, getFavorites, getDogs, getBreeds, getDogsByBreed, updateProfilePicture, getUsers };

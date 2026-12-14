@@ -5,6 +5,7 @@ const mongoose = require('mongoose');
 const favoritesRouter = require('./routes/favorites');
 const usersRouter = require('./routes/users');
 const dogsRouter = require('./routes/dogs');
+const authRouter = require('./routes/auth.js');
 
 
 const app = express();
@@ -15,11 +16,7 @@ app.use(express.json());
 app.use('/favorites', favoritesRouter);
 app.use('/users', usersRouter);
 app.use('/dogs', dogsRouter);
-
-app.get('/', (req, res) => {
-    res.send('Server is running!');
-});
-
+app.use('/auth', authRouter);
 
 mongoose.connect('mongodb://127.0.0.1:27017/dogsDB')
     .then(() => {

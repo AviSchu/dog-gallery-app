@@ -1,7 +1,8 @@
 const express = require('express');
 const router = express.Router();
 const Favorites = require('../models/favorites.js');
-
+const Users = require('../models/users.js');
+ 
 router.post('/toggle', async (req, res) => {
     try {
         const { user_id, url } = req.body;
