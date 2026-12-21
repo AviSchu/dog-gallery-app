@@ -1,7 +1,7 @@
 const bcrypt = require('bcryptjs')
-const User = require('../models/users.js');
+const User = require('../models/users.js')
 const express = require('express')
-
+const jwt = require('jsonwebtoken')
 const router = new express.Router();
 
 
@@ -9,26 +9,47 @@ const router = new express.Router();
 async function login(username, password) {
     const user = await User.findOne({ username });
     if (!user) {
-        return null;
+        return false;
     }
     const correct = await bcrypt.compare(password, user.password);
     if (!correct) {
-        return null;
+        return false;
     }
-    return {
+    const token = jwt.sign(
+        {
         _id: user._id,
         username: user.username,
         profilePicture: user.profilePicture || ''
+        },
+        process.env.SECRET,
+        {expiresIn:'1h'}
+    )
+    return {
+        _id: user._id,
+        username: user.username,
+        profilePicture: user.profilePicture || '',
+        token
     };
 }
 
 async function signup(username, password) {
     const user = new User({ username, password });
     await user.save();
-    return {
+    
+    const token = jwt.sign(
+        {
         _id: user._id,
         username: user.username,
         profilePicture: user.profilePicture || ''
+        },
+        process.env.SECRET,
+        {expiresIn:'1h'}
+    )
+    return {
+        _id: user._id,
+        username: user.username,
+        profilePicture: user.profilePicture || '',
+        token
     };
 }
 

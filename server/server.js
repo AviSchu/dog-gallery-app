@@ -1,5 +1,6 @@
 const express = require('express');
 const cors = require('cors');
+require('dotenv').config();
 const mongoose = require('mongoose');
 
 const favoritesRouter = require('./routes/favorites');
@@ -18,7 +19,8 @@ app.use('/users', usersRouter);
 app.use('/dogs', dogsRouter);
 app.use('/auth', authRouter);
 
-mongoose.connect('mongodb://127.0.0.1:27017/dogsDB')
+const mongoUrl = process.env.MONGO_URL;
+mongoose.connect(mongoUrl)
     .then(() => {
         console.log('Connected to MongoDB');
         app.listen(3000, () => {
